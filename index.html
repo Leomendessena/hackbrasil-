@@ -1,12 +1,358 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hello World</title>
-  <link rel="icon" href="data:,">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Não Perde o Voo, JP ✈️</title>
+<meta name="description" content="Contagem regressiva não oficial (e nada confiante) para o JP não perder o voo LA3940 de 15/12 às 20:55. Desta vez vai.">
+<meta name="theme-color" content="#0b0d10">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://leomendessena.github.io/hackbrasil-/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Aeroporto Internacional da Zoeira">
+<meta property="og:title" content="Não Perde o Voo, JP ✈️">
+<meta property="og:description" content="LA3940 · CGH → SDU · 15/12 às 20:55. Voos perdidos até agora: 1. Desta vez vai (a gente acha).">
+<meta property="og:url" content="https://leomendessena.github.io/hackbrasil-/">
+<meta property="og:image" content="https://leomendessena.github.io/hackbrasil-/og.jpg">
+<meta property="og:image:secure_url" content="https://leomendessena.github.io/hackbrasil-/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Painel de aeroporto de zoeira: Não perde o voo, JP. LA3940 CGH para SDU, 15/12 às 20:55.">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--bg:#0b0d10;--panel:#14171c;--flap:#1c2027;--led:#ffd400;--led-dim:#8a7300;--txt:#e9e6dc;--muted:#a7a59c;--red:#ff3b30;--ok:#3ddc84;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,"Roboto Mono","DejaVu Sans Mono","Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;transition:background .4s}
+a{color:var(--led)}
+.wrap{max-width:900px;margin:0 auto;padding:16px 14px 40px}
+.led{font-family:var(--mono);color:var(--led);text-shadow:0 0 6px rgba(255,212,0,.55),0 0 18px rgba(255,212,0,.2);text-transform:uppercase;letter-spacing:.06em}
+header{text-align:center;padding:10px 0 6px}
+.airport{font-size:.78rem;color:var(--muted);letter-spacing:.25em;text-transform:uppercase;margin:0}
+h1{margin:6px 0 2px;font-size:clamp(1.7rem,7vw,3.2rem);line-height:1.05}
+.sub{margin:0;color:var(--muted);font-size:.95rem}
+.board{background:var(--panel);border:2px solid #262a31;border-radius:10px;margin:16px 0;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#000;padding:8px 12px;font-size:.8rem}
+.board-head .clock{font-family:var(--mono);color:var(--led)}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#262a31}
+.cell{background:var(--panel);padding:8px 12px}
+.cell small{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase}
+.cell b{font-family:var(--mono);color:var(--led);font-size:1.05rem;font-weight:700;text-shadow:0 0 6px rgba(255,212,0,.45)}
+.cell.status b{color:var(--ok);text-shadow:0 0 6px rgba(61,220,132,.5)}
+@media(min-width:640px){.row{grid-template-columns:repeat(4,1fr)}}
+.countdown{text-align:center;margin:22px 0 8px}
+.countdown h2{font-size:.85rem;letter-spacing:.3em;color:var(--muted);margin:0 0 10px;font-weight:600;text-transform:uppercase}
+.flaps{display:flex;justify-content:center;align-items:flex-start;gap:4px;flex-wrap:nowrap;max-width:100%}
+.unit{display:flex;flex-direction:column;align-items:center}
+.digits{display:flex;gap:2px}
+.flap{position:relative;display:inline-block;width:1.15em;padding:.06em 0;background:var(--flap);border-radius:6px;font-family:var(--mono);font-weight:700;color:var(--led);text-shadow:0 0 8px rgba(255,212,0,.6);font-size:clamp(1.5rem,7.2vw,4.6rem);line-height:1.15;text-align:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.35)}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(0,0,0,.6)}
+.unit span.lbl{margin-top:4px;font-size:.68rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.sep{font-family:var(--mono);color:var(--led-dim);font-size:clamp(1.3rem,6vw,4rem);line-height:1.3}
+.subs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.subc{background:var(--panel);border:1px solid #262a31;border-radius:10px;padding:10px 12px;text-align:center}
+.subc small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}
+.subc .t{font-family:var(--mono);color:var(--led);font-size:clamp(1.15rem,5vw,1.6rem);font-weight:700}
+.subc .h{font-size:.78rem;color:var(--muted)}
+.subc.late .t{color:var(--red);text-shadow:0 0 6px rgba(255,59,48,.5)}
+.msg{margin:18px 0;padding:16px;border-radius:10px;border:2px dashed var(--led-dim);text-align:center;font-size:clamp(1.15rem,4.6vw,1.6rem);font-weight:800;min-height:4.2em;display:flex;align-items:center;justify-content:center}
+.testmode{display:none;background:#2a1f00;border:1px solid var(--led-dim);color:var(--led);font-family:var(--mono);font-size:.8rem;padding:6px 10px;border-radius:6px;text-align:center;margin-top:8px}
+.testmode.on{display:block}
+section.card{background:var(--panel);border:1px solid #262a31;border-radius:10px;padding:14px;margin:16px 0}
+section.card h2{margin:0 0 10px;font-size:1.05rem}
+.check{list-style:none;margin:0;padding:0}
+.check li{border-bottom:1px solid #22262d}
+.check li:last-child{border-bottom:0}
+.check label{display:flex;gap:12px;align-items:center;padding:10px 4px;cursor:pointer;min-height:44px}
+.check input{width:22px;height:22px;accent-color:var(--led);flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.progress{font-family:var(--mono);color:var(--led);font-size:.9rem}
+.bar{height:8px;background:#22262d;border-radius:99px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--led);transition:width .3s}
+.lost{text-align:center}
+.lost .big{font-size:clamp(1.6rem,7vw,2.6rem)}
+.btn{font:inherit;font-weight:800;border:0;border-radius:10px;padding:14px 18px;min-height:48px;cursor:pointer;touch-action:manipulation}
+.btn-yes{background:var(--led);color:#111;font-size:1.05rem;width:100%;max-width:420px}
+.btn-cal{display:inline-block;background:transparent;color:var(--led);border:2px solid var(--led);text-decoration:none;width:100%;max-width:420px;text-align:center}
+.btn-run{background:#3a0d0d;color:#ffb3ae;border:2px solid var(--red);z-index:50;transition:left .18s ease-out,top .18s ease-out}
+.btn-run.loose{position:fixed}
+.center{text-align:center}
+.note{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+.disclaimer{font-size:.78rem;color:var(--muted);text-align:center;margin-top:22px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:14px}
+canvas#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100;display:none}
+/* fases */
+body.p-yellow{background:#1a1500}
+body.p-yellow .msg{border-color:var(--led);background:rgba(255,212,0,.08);color:var(--led)}
+body.p-red{background:#3d0000}
+body.p-red .msg{border:3px solid var(--red);background:var(--red);color:#fff;font-size:clamp(1.6rem,8vw,3rem)}
+body.p-red.blink{animation:blink 1s steps(1,end) infinite}
+@keyframes blink{50%{background:#8b0000}}
+body.p-after .msg{border-color:#555;color:var(--txt)}
+@media (prefers-reduced-motion:reduce){body.p-red.blink{animation:none}.btn-run{transition:none}}
+</style>
 </head>
 <body>
-  <h1>Hello World</h1>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main class="wrap">
+  <header>
+    <p class="airport">Aeroporto Internacional da Zoeira · Partidas</p>
+    <h1 class="led">Não perde o voo, JP</h1>
+    <p class="sub">Painel de acompanhamento criado por amigos preocupados (com razão).</p>
+  </header>
+
+  <div class="board" role="group" aria-label="Dados do voo">
+    <div class="board-head"><span class="led">Partidas · Embarque</span><span>Agora em SP: <span class="clock" id="clock">--:--:--</span></span></div>
+    <div class="row">
+      <div class="cell"><small>Voo</small><b>LA3940</b></div>
+      <div class="cell"><small>Data</small><b>15/12/2026</b></div>
+      <div class="cell"><small>Origem</small><b>São Paulo · CGH</b></div>
+      <div class="cell"><small>Destino</small><b>Rio · SDU</b></div>
+      <div class="cell"><small>Saída prevista</small><b>20:55 (BRT)</b></div>
+      <div class="cell"><small>Passageiro</small><b>JP (reincidente)</b></div>
+      <div class="cell"><small>Voos perdidos</small><b>1</b></div>
+      <div class="cell status"><small>Status do JP</small><b id="status">Calculando…</b></div>
+    </div>
+  </div>
+
+  <div class="countdown" aria-live="off">
+    <h2>Decolagem em</h2>
+    <div class="flaps" id="flaps" role="timer" aria-label="Tempo até a decolagem">
+      <div class="unit"><div class="digits" id="d-days"><span class="flap">0</span><span class="flap">0</span></div><span class="lbl">dias</span></div>
+      <span class="sep">:</span>
+      <div class="unit"><div class="digits" id="d-hours"><span class="flap">0</span><span class="flap">0</span></div><span class="lbl">horas</span></div>
+      <span class="sep">:</span>
+      <div class="unit"><div class="digits" id="d-mins"><span class="flap">0</span><span class="flap">0</span></div><span class="lbl">min</span></div>
+      <span class="sep">:</span>
+      <div class="unit"><div class="digits" id="d-secs"><span class="flap">0</span><span class="flap">0</span></div><span class="lbl">seg</span></div>
+    </div>
+    <div class="testmode" id="testmode"></div>
+  </div>
+
+  <div class="subs">
+    <div class="subc" id="sub-leave"><small>Sair de casa</small><div class="t">--</div><div class="h">até as 18:30 (trânsito de SP, dia de semana)</div></div>
+    <div class="subc" id="sub-gate"><small>Portão fecha</small><div class="t">--</div><div class="h">por volta das 20:35 (estimativa)</div></div>
+  </div>
+
+  <div class="msg led" id="msg" role="status" aria-live="polite">Carregando o nível de desespero…</div>
+
+  <section class="card" aria-labelledby="h-check">
+    <h2 id="h-check">Checklist anti-vexame</h2>
+    <div class="progress" id="progress">0/0 itens</div>
+    <div class="bar"><i id="bar"></i></div>
+    <ul class="check" id="checklist"></ul>
+    <p class="note" id="checknote"></p>
+  </section>
+
+  <section class="card lost" aria-labelledby="h-lost">
+    <h2 id="h-lost" class="led big">Voos perdidos: 1</h2>
+    <p class="note">Meta para 15/12: continuar em 1.</p>
+    <p><button class="btn btn-yes" id="btn-yes" type="button">Confirmo que NÃO vou perder</button></p>
+    <p class="note" id="yes-note" aria-live="polite"></p>
+  </section>
+
+  <section class="card center" aria-labelledby="h-cal">
+    <h2 id="h-cal">Coloca na agenda</h2>
+    <a class="btn btn-cal" id="btn-cal" href="nao-perde-o-voo-jp.ics" download="nao-perde-o-voo-jp.ics" type="text/calendar">📅 Adicionar ao calendário</a>
+    <p class="note">Com alarmes 3h e 1h antes da decolagem. Porque um despertador só não deu certo.</p>
+  </section>
+
+  <section class="card center" aria-labelledby="h-run">
+    <h2 id="h-run">Área de risco</h2>
+    <p><button class="btn btn-run" id="btn-run" type="button">Perder o voo de novo</button></p>
+    <p class="note" id="run-note" aria-live="polite">Não recomendado.</p>
+  </section>
+
+  <p class="disclaimer">Horário sujeito a alteração, confira o status no app da LATAM: <a href="https://www.latamairlines.com/br/pt" target="_blank" rel="noopener noreferrer">site oficial da LATAM</a>.<br>Este é um site de brincadeira entre amigos, sem nenhuma relação com a companhia aérea. Sair de casa e portão são estimativas.</p>
+  <footer>Feito com carinho e zero confiança por Léo</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var TZ="America/Sao_Paulo";
+var DEPART="2026-12-15T20:55", LEAVE="2026-12-15T18:30", GATE="2026-12-15T20:35";
+var H=3600000, M=60000;
+
+function tzOffset(ms){
+  var p={};
+  new Intl.DateTimeFormat("en-US",{timeZone:TZ,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"})
+    .formatToParts(new Date(ms)).forEach(function(x){p[x.type]=x.value;});
+  var asUTC=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour%24,+p.minute,+p.second);
+  return asUTC-Math.floor(ms/1000)*1000;
+}
+// "YYYY-MM-DDTHH:MM[:SS]" no horário de São Paulo -> timestamp
+function spTime(s){
+  if(/[zZ]|[+-]\d\d:?\d\d$/.test(s)){var d=Date.parse(s);return isNaN(d)?null:d;}
+  var m=/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/.exec(s);
+  if(!m)return null;
+  var guess=Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0));
+  var t=guess-tzOffset(guess);
+  return guess-tzOffset(t);
+}
+var tDepart=spTime(DEPART), tLeave=spTime(LEAVE), tGate=spTime(GATE);
+
+var fakeStart=null, realStart=Date.now();
+try{
+  var q=new URLSearchParams(location.search).get("now");
+  if(q){fakeStart=spTime(q);}
+}catch(e){}
+function now(){return fakeStart===null?Date.now():fakeStart+(Date.now()-realStart);}
+
+var fmtClock=new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+var fmtFull=new Intl.DateTimeFormat("pt-BR",{timeZone:TZ,day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+if(fakeStart!==null){
+  var tm=document.getElementById("testmode");
+  tm.textContent="Modo teste: relógio simulado a partir de "+fmtFull.format(new Date(fakeStart))+" (horário de SP)";
+  tm.classList.add("on");
+}
+
+function pad(n){return (n<10?"0":"")+n;}
+function human(ms){
+  var s=Math.ceil(Math.abs(ms)/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), sec=s%60;
+  if(d>0)return d+"d "+h+"h "+pad(m)+"m";
+  if(h>0)return h+"h "+pad(m)+"m "+pad(sec)+"s";
+  return m+"m "+pad(sec)+"s";
+}
+function setDigits(id,val){
+  var el=document.getElementById(id), str=pad(val), f=el.children;
+  while(f.length<str.length){var sp=document.createElement("span");sp.className="flap";el.insertBefore(sp,el.firstChild);}
+  while(f.length>str.length){el.removeChild(el.firstChild);}
+  for(var i=0;i<str.length;i++){if(f[i].textContent!==str[i])f[i].textContent=str[i];}
+}
+
+var PHASES={
+  calm:{status:"Tranquilo (suspeito)",msgs:["Calma, ainda dá tempo. Da última vez também dava.","Relaxa. O avião só sai uma vez por dia. Ah, espera.","Ainda falta muito. Foi exatamente isso que você pensou da outra vez."]},
+  prep:{status:"Mala: ainda não?",msgs:["Já separou a mala? Não é pergunta retórica.","Coloca o carregador na mala AGORA. Depois a gente conversa.","Hoje é dia de dormir cedo. Sim, você."]},
+  yellow:{status:"ALERTA AMARELO",msgs:["⚠️ ALERTA AMARELO: põe a roupa, separa o documento, larga a série.","⚠️ ALERTA AMARELO: o Uber em São Paulo nesse horário demora. Muito.","⚠️ ALERTA AMARELO: tá na hora de olhar o trânsito até Congonhas."]},
+  red:{status:"SAI DE CASA",msgs:["🚨 SAI DE CASA AGORA 🚨"]},
+  after:{status:"Decolou (espero)",msgs:["Ou você está no avião, ou a gente precisa conversar."]}
+};
+function phaseFor(left){
+  if(left<=0)return "after";
+  if(left<=2*H)return "red";
+  if(left<=6*H)return "yellow";
+  if(left<=24*H)return "prep";
+  return "calm";
+}
+var curPhase=null, msgIdx=0, lastRotate=0;
+var elMsg=document.getElementById("msg"), elStatus=document.getElementById("status"), elClock=document.getElementById("clock");
+var subLeave=document.getElementById("sub-leave"), subGate=document.getElementById("sub-gate");
+
+function sub(el,target,beforeTxt,afterTxt,t){
+  var left=target-t, out=el.querySelector(".t");
+  var txt=left>0?beforeTxt+" "+human(left):afterTxt+(left>-H*6?" há "+human(left):"");
+  if(out.textContent!==txt)out.textContent=txt;
+  el.classList.toggle("late",left<=0);
+}
+
+function tick(){
+  var t=now(), left=tDepart-t, s=Math.max(0,Math.ceil(left/1000));
+  setDigits("d-days",Math.floor(s/86400));
+  setDigits("d-hours",Math.floor(s%86400/3600));
+  setDigits("d-mins",Math.floor(s%3600/60));
+  setDigits("d-secs",s%60);
+  elClock.textContent=fmtClock.format(new Date(t));
+  sub(subLeave,tLeave,"em","Já era pra ter saído",t);
+  sub(subGate,tGate,"em","Portão fechado",t);
+  var p=phaseFor(left);
+  if(p!==curPhase){
+    curPhase=p; msgIdx=0; lastRotate=t;
+    document.body.className="p-"+(p==="calm"||p==="prep"?"calm":p)+(p==="red"?" blink":"");
+    elStatus.textContent=PHASES[p].status;
+    elMsg.textContent=PHASES[p].msgs[0];
+  }else if(PHASES[p].msgs.length>1&&t-lastRotate>8000){
+    lastRotate=t; msgIdx=(msgIdx+1)%PHASES[p].msgs.length;
+    elMsg.textContent=PHASES[p].msgs[msgIdx];
+  }
+}
+tick();
+setInterval(tick,1000);
+
+// Checklist
+var ITEMS=[
+  ["doc","Documento com foto (o físico ou o digital oficial, não a foto do RG na galeria)"],
+  ["charger","Carregador + cabo"],
+  ["alarms","Despertador colocado (3 deles)"],
+  ["checkin","Check-in feito no app"],
+  ["pass","Cartão de embarque salvo no celular"],
+  ["bag","Mala pronta (de verdade, não “mentalmente”)"],
+  ["uber","Chamou o Uber com antecedência"],
+  ["told","Avisou o grupo que já saiu de casa"]
+];
+var KEY="npov-jp-checklist-v1", state={};
+try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){state={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+var ul=document.getElementById("checklist");
+ITEMS.forEach(function(it){
+  var li=document.createElement("li"), lb=document.createElement("label"), cb=document.createElement("input"), sp=document.createElement("span");
+  cb.type="checkbox"; cb.id="c-"+it[0]; cb.checked=!!state[it[0]];
+  sp.textContent=it[1];
+  cb.addEventListener("change",function(){state[it[0]]=cb.checked;save();updateProgress();});
+  lb.appendChild(cb); lb.appendChild(sp); li.appendChild(lb); ul.appendChild(li);
+});
+function updateProgress(){
+  var n=ITEMS.filter(function(it){return state[it[0]];}).length;
+  document.getElementById("progress").textContent=n+"/"+ITEMS.length+" itens";
+  document.getElementById("bar").style.width=(100*n/ITEMS.length)+"%";
+  document.getElementById("checknote").textContent=n===ITEMS.length?"Tudo marcado. Estamos orgulhosos e levemente surpresos.":n===0?"Nenhum item marcado. Preocupante.":"Faltam "+(ITEMS.length-n)+". Vai.";
+}
+updateProgress();
+
+// Confete
+var cv=document.getElementById("confetti"), ctx=cv.getContext("2d"), parts=[], anim=null;
+function confetti(){
+  var dpr=window.devicePixelRatio||1, w=innerWidth, h=innerHeight;
+  cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); cv.style.display="block";
+  var colors=["#ffd400","#ff3b30","#3ddc84","#4dabf7","#ffffff","#f783ac"];
+  for(var i=0;i<160;i++){
+    parts.push({x:w/2+(Math.random()-.5)*w*.3,y:h*.65,vx:(Math.random()-.5)*14,vy:-Math.random()*16-6,s:Math.random()*7+4,r:Math.random()*6.28,vr:(Math.random()-.5)*.3,c:colors[i%colors.length],life:0});
+  }
+  if(!anim)anim=requestAnimationFrame(step);
+}
+function step(){
+  var h=innerHeight;
+  ctx.clearRect(0,0,innerWidth,h);
+  parts=parts.filter(function(p){return p.y<h+20&&p.life<240;});
+  parts.forEach(function(p){
+    p.life++; p.vy+=.35; p.vx*=.99; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+    ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); ctx.restore();
+  });
+  if(parts.length){anim=requestAnimationFrame(step);}else{anim=null;cv.style.display="none";}
+}
+var yesCount=0, yesMsgs=["Anotado. Print guardado como prova.","Confirmado de novo. Isso vai ser usado no tribunal da amizade.","Ok, a gente acredita. Mais ou menos.","Clicar várias vezes não substitui sair de casa cedo."];
+document.getElementById("btn-yes").addEventListener("click",function(){
+  confetti();
+  document.getElementById("yes-note").textContent=yesMsgs[Math.min(yesCount++,yesMsgs.length-1)];
+});
+
+// Easter egg: botão que foge
+var run=document.getElementById("btn-run"), runNote=document.getElementById("run-note"), dodges=0;
+var runMsgs=["Não.","NÃO.","Para com isso.","O botão tem mais juízo que você.","Desiste, JP.","Vai arrumar a mala."];
+function flee(px,py){
+  var r=run.getBoundingClientRect(), w=innerWidth, h=innerHeight, pad=12, x, y, tries=0;
+  if(px===undefined){px=r.left+r.width/2;py=r.top+r.height/2;}
+  do{
+    x=pad+Math.random()*Math.max(1,w-r.width-pad*2);
+    y=pad+Math.random()*Math.max(1,h-r.height-pad*2);
+    tries++;
+  }while(tries<30&&Math.hypot(x+r.width/2-px,y+r.height/2-py)<Math.min(220,Math.max(w,h)/3));
+  if(!run.classList.contains("loose")){run.style.left=r.left+"px";run.style.top=r.top+"px";run.classList.add("loose");void run.offsetWidth;}
+  run.style.left=x+"px"; run.style.top=y+"px";
+  runNote.textContent=runMsgs[Math.min(dodges++,runMsgs.length-1)];
+}
+run.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")flee(e.clientX,e.clientY);});
+var lastDown=0;
+run.addEventListener("pointerdown",function(e){e.preventDefault();lastDown=Date.now();flee(e.clientX,e.clientY);});
+run.addEventListener("click",function(e){e.preventDefault();if(Date.now()-lastDown>600)flee();});
+window.addEventListener("resize",function(){
+  if(!run.classList.contains("loose"))return;
+  var r=run.getBoundingClientRect();
+  run.style.left=Math.min(r.left,innerWidth-r.width-12)+"px"; run.style.top=Math.min(r.top,innerHeight-r.height-12)+"px";
+});
+})();
+</script>
 </body>
 </html>
